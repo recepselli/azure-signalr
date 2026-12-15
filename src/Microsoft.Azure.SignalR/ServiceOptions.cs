@@ -68,6 +68,7 @@ public class ServiceOptions : IServiceEndpointOptions
 
     /// <summary>
     /// Gets or sets the connection string of Azure SignalR Service instance.
+    /// Ignored when <see cref="Endpoints"/> contains any endpoint.
     /// </summary>
     public string? ConnectionString { get; set; }
 
@@ -79,6 +80,7 @@ public class ServiceOptions : IServiceEndpointOptions
 
     /// <summary>
     /// Gets or sets list of endpoints
+    /// When configured, this takes precedence over <see cref="ConnectionString"/>.
     /// </summary>
     public ServiceEndpoint[]? Endpoints { get; set; }
 

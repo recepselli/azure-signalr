@@ -4,9 +4,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 
 using Azure.Identity;
-
 using Xunit;
 
 #nullable enable
@@ -26,6 +26,19 @@ public class ServiceEndpointFacts
     private const string DefaultKey = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
     private const string DefaultServiceEndpoint = "https://test.service.signalr.net";
+
+    [Fact]
+    public void ExplicitEndpointsOverrideConnectionString()
+    {
+        var credential = new ManagedIdentityCredential();
+        var explicitEndpoint = new ServiceEndpoint(new Uri(DefaultServiceEndpoint), credential);
+        var connectionString = $"Endpoint={DefaultServiceEndpoint};AccessKey={DefaultKey}";
+
+        var endpoints = ServiceEndpointUtility.Resolve(connectionString, new[] { explicitEndpoint }).ToArray();
+
+        var endpoint = Assert.Single(endpoints);
+        Assert.Same(explicitEndpoint, endpoint);
+    }
 
     public static IEnumerable<object[]> ServerEndpointTestData
     {
